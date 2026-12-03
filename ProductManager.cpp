@@ -1,3 +1,4 @@
+// Include ProductManager class
 #include "ProductManager.h"
 
 #include <algorithm>
@@ -9,6 +10,7 @@
 using std::cout;
 
 namespace {
+// Display product table headings
 
 void printProductHeader() {
     cout << std::left << std::setw(8) << "ID" << std::setw(22) << "Name" << std::setw(15) << "Category"
@@ -16,6 +18,7 @@ void printProductHeader() {
          << std::setw(12) << "Disc.Price" << "  " << std::left << "Expiry" << "\n";
     cout << std::string(86, '-') << "\n";
 }
+// Display details of one product
 
 void printProductRow(const Product& p) {
     cout << std::left << std::setw(8) << p.id << std::setw(22) << Utils::truncate(p.name, 20)
@@ -23,6 +26,7 @@ void printProductRow(const Product& p) {
          << std::setw(9) << p.reorderLevel << std::setw(10) << Utils::formatMoney(p.price)
          << std::setw(12) << Utils::formatMoney(p.discountedPrice) << "  " << std::left << p.expiryDate << "\n";
 }
+// Check whether two products have the same values
 
 bool sameValues(const Product& a, const Product& b) {
     return a.name == b.name && a.category == b.category && a.quantity == b.quantity &&
@@ -31,9 +35,10 @@ bool sameValues(const Product& a, const Product& b) {
 }
 
 }  // namespace
-
+// Constructor: Initialize manager and linked list
 ProductManager::ProductManager(FileManager* fm)
     : fileManager(fm), head(nullptr), productCount(0), indexValid(false) {}
+// Destructor: Free allocated memory
 
 ProductManager::~ProductManager() {
     clearList();
@@ -48,6 +53,7 @@ void ProductManager::clearList() {
     }
     productCount = 0;
 }
+// Delete all nodes from linked list
 
 void ProductManager::invalidateIndex() {
     searchIndex.clear();     // drop all node pointers BEFORE any node is deleted
