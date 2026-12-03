@@ -7,11 +7,16 @@
 
 class ProductManager {
 public:
+    // Maximum allowed product ID and quantity
+
     static constexpr int MAX_PRODUCT_ID = 999999;
     static constexpr int MAX_QUANTITY = 1000000;
+    // Constructor and destructor
 
     explicit ProductManager(FileManager* fileManager);
     ~ProductManager();
+    // Prevent copying of ProductManager objects
+
     ProductManager(const ProductManager&) = delete;
     ProductManager& operator=(const ProductManager&) = delete;
 
@@ -34,18 +39,20 @@ public:
     Product* getHead() const;
     int getProductCount() const;
 
-private:
+private:    
+    // Stores product ID and its node address
     struct IndexEntry {
         int id;
         Product* node;
     };
-
+    // Data members
     FileManager* fileManager;
     Product* head;
     int productCount;
-    std::vector<IndexEntry> searchIndex;   // sorted by id; rebuilt lazily
+    // Sorted index used for binary search
+    std::vector<IndexEntry> searchIndex;   
     bool indexValid;
-
+    // Helper functions
     void rebuildSearchIndex();
     void invalidateIndex();
     void clearList();
