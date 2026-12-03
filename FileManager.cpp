@@ -9,34 +9,37 @@
 #include "Utils.h"
 
 namespace {
-
+//Returns the header text for products.txt
 std::string productsHeader() {
     return "# Store Inventory System - products.txt\n"
            "# Format: id|name|category|quantity|reorderLevel|price|discountedPrice|expiryDate\n"
            "# expiryDate is YYYY-MM-DD or NA. Lines starting with # are ignored.\n";
 }
+//Returns the header text for sales.txt
 
 std::string salesHeader() {
     return "# Store Inventory System - sales.txt (completed sales only)\n"
            "# Format: saleId|dateTime|productId|productName|quantity|unitPrice|totalBill\n";
 }
+//Returns the header text for restock.txt
 
 std::string restockHeader() {
     return "# Store Inventory System - restock.txt\n"
            "# Format: requestId|productId|productName|currentQty|requestedQty|dateRequested|status|dateClosed\n"
            "# status is PENDING, FULFILLED or CANCELLED. PENDING lines are kept in FIFO order.\n";
 }
-
+//Splits a line into parts using the given delimeters
 std::vector<std::string> splitLine(const std::string& line, char delimiter) {
     std::vector<std::string> parts;
     std::string current;
     std::stringstream stream(line);
+    //Extract each part separated by the delimeter
     while (std::getline(stream, current, delimiter)) {
         parts.push_back(current);
     }
     return parts;
 }
-
+//Checks whether a line is empty or acomment
 bool isSkippableLine(const std::string& line) {
     return line.empty() || line[0] == '#';
 }
