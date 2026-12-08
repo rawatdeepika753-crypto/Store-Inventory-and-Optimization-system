@@ -25,17 +25,23 @@ public:
     bool saveToFile() const;
 
     // Menu operations (they read user input, change the list and save products.txt)
-    int addProductInteractive();                       // returns new ID, or 0 if nothing was added
+    //return new ID or 0 if nothing was added
+    int addProductInteractive();   
     void displayAllProducts() const;
     void searchProductInteractive();
-    bool updateProductInteractive(Product& beforeChange);   // beforeChange = copy of old values
-    bool deleteProductInteractive(Product& deletedCopy);    // deletedCopy   = copy of removed product
+    //beforeChange= copy of old values
+    bool updateProductInteractive(Product& beforeChange);   
+    //deletedCopy = copy of removed product 
+    bool deleteProductInteractive(Product& deletedCopy);    
 
     // Core operations used by other modules (no user input, no saving)
-    bool insertProduct(const Product& product);        // appends a new node at the tail
+    //appends a newnode at the tail
+    bool insertProduct(const Product& product);        
     bool deleteProductById(int id);
-    bool restoreProduct(const Product& snapshot);      // overwrite fields of the node with snapshot.id
-    Product* findProductById(int id);                  // binary search; nullptr if missing
+    // overwrite fields of the node with snapshot.id
+    bool restoreProduct(const Product& snapshot);   
+    // binary search; nullptr if missing
+    Product* findProductById(int id);                  
     Product* getHead() const;
     int getProductCount() const;
 
