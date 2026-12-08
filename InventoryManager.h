@@ -1,4 +1,4 @@
-// InventoryManager.h - Member 3: low stock, restock queue, expiry analysis and discounts.
+// InventoryManager.h - Member 3: low stock, restock queue, expiry analysis and  discount
 #pragma once
 #include <queue>
 #include <string>
