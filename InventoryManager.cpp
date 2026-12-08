@@ -7,35 +7,35 @@
 #include "Utils.h"
 
 using std::cout;
-
+// Helper functions used only inside this file
 namespace {
-
+// Checks whether the product quantity has reached or fallen below reorder level
 bool isLowStock(const Product& p) {
     return p.quantity <= p.reorderLevel;
 }
-
+// Checks whether a discount has already been applied to the product
 bool hasDiscount(const Product& p) {
     return p.discountedPrice < p.price - 0.005;
 }
-
+// Calculates the number of days remaining until expiry
 // Returns days from 'today' to the expiry date, or false if the product never expires.
 bool daysUntilExpiry(const Product& p, const std::string& today, int& days) {
     if (p.expiryDate == "NA") return false;
     days = Utils::daysBetween(today, p.expiryDate);
     return true;
 }
-
+// Checks whether a product is eligible for a near-expiry discount
 bool isEligibleForDiscount(const Product& p, int daysLeft) {
     return daysLeft >= 0 && daysLeft <= InventoryManager::NEAR_EXPIRY_DAYS && !hasDiscount(p);
 }
-
-}  // namespace
-
+}  
+// namespace
+// Constructor: initializes the ProductManager, FileManager and request IDs
 InventoryManager::InventoryManager(ProductManager* pm, FileManager* fm)
-    : productManager(pm), fileManager(fm), nextRequestId(1) {}
-
+    : productManager(pm), fileManager(fm), nextRequestId(1) {}// Calculates the target stock required for a product.
 int InventoryManager::calculateTargetStock(const Product& product) {
     int target = product.reorderLevel * TARGET_STOCK_MULTIPLIER;
+// Ensures target stock is always greater than reorder level.
     return std::max(target, product.reorderLevel + 1);
 }
 
