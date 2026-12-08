@@ -5,7 +5,7 @@
 #include <cmath>
 #include <ctime>
 #include <iomanip>
-#include <iostrea
+#include <iostream>
 #include <sstream>
 
 namespace Utils {
