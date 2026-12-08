@@ -1,5 +1,4 @@
 // InventoryManager.h - Member 3: low stock, restock queue, expiry analysis and discounts.
-
 #pragma once
 
 #include <queue>
@@ -14,6 +13,7 @@ class InventoryManager {
 public:
 
     // Business rules used for inventory management.
+    
     // Target stock = 2 x reorder level
     static constexpr int TARGET_STOCK_MULTIPLIER = 2;  
     //Products expiring within 7 days are near expiry
@@ -53,20 +53,15 @@ private:
 
     // Pointer to ProductManager for accessing and updating products.
     ProductManager* productManager;
-
     // Pointer to FileManager for saving and loading restock information.
     FileManager* fileManager;
-
     // Queue stores pending restock requests.
     // FIFO means First In First Out (oldest request is processed first).
     std::queue<RestockRequest> pendingRequests;
-
     // Vector stores the history of fulfilled and cancelled requests.
     std::vector<RestockRequest> closedRequests;
-
     // Stores the ID to be assigned to the next restock request.
     int nextRequestId;
-
     // Checks whether a product already has a pending restock request.
     bool hasPendingRequest(int productId) const;
 };
