@@ -1,4 +1,4 @@
-// ProductManager.h -  product management on a singly linked list + binary-search index.
+// ProductManager.h - product management on a singly linked list + binary-search index.
 #pragma once
 #include <vector>
 
