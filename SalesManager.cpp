@@ -1,5 +1,4 @@
-
-// Handles the process of selling a product.
+//Handles the process of selling products
 
 #include "SalesManager.h"
 
